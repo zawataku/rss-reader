@@ -28,14 +28,14 @@ function formatDate(value) {
       <div class="filter-group">
         <button
           class="btn-toggle"
-          :class="{ active: filter === 'unread' }"
-          @click="emit('set-filter', 'unread')"
-        >未読</button>
-        <button
-          class="btn-toggle"
           :class="{ active: filter === 'all' }"
           @click="emit('set-filter', 'all')"
         >すべて</button>
+        <button
+          class="btn-toggle"
+          :class="{ active: filter === 'unread' }"
+          @click="emit('set-filter', 'unread')"
+        >未読</button>
       </div>
       <button class="btn" @click="emit('mark-all-read')">すべて既読</button>
     </div>

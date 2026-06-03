@@ -12,12 +12,12 @@ const articles = ref([]);
 const selectedFeedId = ref(null); // null = フィード未選択
 const selectedFolderId = ref(null); // null = フォルダ未選択（両方nullなら「すべての記事」）
 const selectedArticle = ref(null);
-const filter = ref('unread'); // 'unread'（未読） | 'all'（すべて）
+const filter = ref('all'); // 'unread'（未読） | 'all'（すべて）
 const loadingArticles = ref(false);
 const showAddDialog = ref(false);
 const error = ref('');
-// 単一フィードの更新が進行中のフィードID（各行のスピナー表示に使う）。
-const refreshingFeedIds = reactive(new Set());
+
+const refreshingFeedIds = reactive(new Set()); // 単一フィードの更新が進行中のフィードID（各行のスピナー表示に使う）。
 
 const totalUnread = computed(() => feeds.value.reduce((sum, f) => sum + (f.unreadCount || 0), 0));
 
