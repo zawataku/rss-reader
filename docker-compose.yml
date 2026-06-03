@@ -1,0 +1,31 @@
+# Express API（:3000）とVite開発サーバー（:5173）を `npm run dev` でまとめて動かす
+# フロントエンドとAPIは設計上オリジンを共有する。
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173" # Vite（UI） — ブラウザで開くのはこちら
+      - "3000:3000" # Express API（Viteが /api をここへプロキシする）
+    volumes:
+      # ライブ編集のためソースをマウントする…
+      - .:/workspace
+      # …ただし node_modules はコンテナ内に保持し、Linuxネイティブの
+      # better-sqlite3 ビルドがホスト（Windows）側のものに上書きされないようにする。
+      - node_modules:/workspace/node_modules
+      - server_node_modules:/workspace/server/node_modules
+      - client_node_modules:/workspace/client/node_modules
+    environment:
+      - PORT=3000
+      # CHOKIDAR_USEPOLLING は、バインドマウントされたボリューム（特にWindowsホスト）上での
+      # ファイル変更を Vite/node --watch が検知しやすくする。
+      - CHOKIDAR_USEPOLLING=true
+    # 依存関係をインストールし（初回実行後は名前付きボリュームにキャッシュされる）、
+    # その後に両方の開発サーバーを起動する。
+    command: sh -c "npm install && npm run dev"
+
+volumes:
+  node_modules:
+  server_node_modules:
+  client_node_modules:
